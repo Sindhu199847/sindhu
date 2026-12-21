@@ -1,0 +1,15 @@
+---
+- name: Demonstrte lineinfile module
+  hosts: web
+  become: true
+  vars:
+   fname: /home/ansible/names.txt
+  become_user: root
+  remote_user: ansible
+  tasks:
+    - name: "{{fname}} will be edited"
+      ansible.builtin.lineinfile:
+        path: /home/ansible/names.txt
+        insertafter: ^sindhu
+        line: "te2"
+        backup: yes
