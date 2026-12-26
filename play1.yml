@@ -1,6 +1,6 @@
 ---
 - name: My First Playbook
-  hosts: prod
+  hosts: web
   become: true
   gather_facts: false
   become_user: root
